@@ -10,7 +10,7 @@ builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddControllers();
 builder.Services.AddDbContext<AppDbContext>(options =>
 {
-    options.UseNpgsql(builder.Configuration.GetConnectionString("UserManagementDb"));
+    options.UseNpgsql(builder.Configuration.GetConnectionString("Db"));
 });
 var app = builder.Build();
 

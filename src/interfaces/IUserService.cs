@@ -8,5 +8,8 @@ namespace UserManagementApi.Interfaces
     {
         Task<List<User>> GetAllUsers();
         Task<User> AddUser(User newUser);
+    Task<User?> GetUserById(int id);
+    Task<User?> UpdateUser(int id, User updatedUser);
+    Task<bool> DeleteUser(int id);
     }
 }

@@ -10,6 +10,7 @@ namespace UserManagementApi.Data
     public class AppDbContext : DbContext
     {
         public DbSet<User> Users { get; set; }
+    public DbSet<Profile> Profiles { get; set; }
 
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
         {
@@ -33,6 +34,23 @@ namespace UserManagementApi.Data
                 
                 entity.Property(user => user.Address)
                     .HasMaxLength(100)
+                    .IsRequired();
+            });
+
+            modelBuilder.Entity<Profile>(entity =>
+            {
+                entity.HasKey(p => p.Id);
+
+                entity.Property(p => p.Bio)
+                    .HasMaxLength(500);
+
+                entity.Property(p => p.AvatarUrl)
+                    .HasMaxLength(200);
+
+                
+                entity.HasOne(p => p.User)
+                    .WithOne(u => u.Profile)
+                    .HasForeignKey<Profile>(p => p.UserId)
                     .IsRequired();
             });
         }
